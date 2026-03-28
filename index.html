@@ -4,691 +4,367 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#fff0f6">
-<title>유니 생일 여행 🎂 속초 2박3일</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>쭈니 → 유니 생일 여행 🎂 속초 2박3일</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg:#fffbfe;--bg2:#fff;--bdr:rgba(200,150,175,0.18);
-  --tx:#2d1a26;--mt:#9a7090;
-  --pk:#e75480;--pkl:#ffd6e7;--rs:#ff8fab;
-  --tl:#2cb5aa;--am:#e07b1a;--pu:#7c5cbf;--bl:#2878c8;
-  --nh:52px;
-}
-html{-webkit-text-size-adjust:100%}
-body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,20px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fffbfe;--text:#2d1a26;--muted:#9a7090;--pk:#e75480;--tl:#2cb5aa;--am:#e07b1a;--pu:#7c5cbf;--bl:#2878c8}
+html,body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 
-.hero{text-align:center;padding:2rem 1.2rem 1.6rem;background:linear-gradient(160deg,#fff0f6 0%,#fff8fb 50%,#f0f9ff 100%);border-bottom:1px solid var(--bdr)}
-.flowers{font-size:22px;letter-spacing:5px;display:block;margin-bottom:.8rem;animation:fl 3s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.hero-ey{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--pk);margin-bottom:.4rem;font-weight:700}
-.hero-h1{font-size:clamp(22px,7vw,34px);font-weight:700;line-height:1.25;margin-bottom:.4rem}
-.hero-h1 em{color:var(--pk);font-style:normal}
-.hero-p{font-size:13px;color:var(--mt);line-height:1.8;margin-bottom:1.2rem}
-.pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.pill{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid;font-weight:500}
-.pp{background:#fff0f6;color:var(--pk);border-color:#ffc0d8}
-.pt{background:#f0faf9;color:var(--tl);border-color:#a0ddd8}
-.pa{background:#fff8f0;color:var(--am);border-color:#f5c888}
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#2a0818 0%,#1a0a22 50%,#0a1a2a 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(231,84,128,0.15) 0%,transparent 60%),radial-gradient(circle at 70% 60%,rgba(78,205,196,0.08) 0%,transparent 50%)}
+.hero-inner{text-align:center;z-index:1;padding:2rem}
+.hero-sub{font-size:clamp(1rem,3vw,1.4rem);font-weight:300;color:rgba(255,255,255,0.6);margin-bottom:0.3rem;letter-spacing:2px}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,7rem);font-weight:900;background:linear-gradient(135deg,#ff9ebb,#e75480,#c4617a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:0.3rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:3px;margin-bottom:1rem}
+.hero-emoji{font-size:clamp(1.8rem,5vw,2.8rem);margin:0.5rem 0}
+.hero .dates{margin-top:1.5rem;display:inline-flex;gap:.8rem;padding:.7rem 1.8rem;border:1px solid rgba(231,84,128,0.4);border-radius:50px;font-size:clamp(.75rem,2vw,.85rem);color:rgba(255,200,220,0.9)}
+.hero .arrow{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;color:rgba(255,200,220,0.8);cursor:pointer;padding:12px 36px;border:1px solid rgba(231,84,128,0.4);border-radius:50px;font-size:.85rem;background:rgba(231,84,128,0.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
 
-.nw{position:sticky;top:0;z-index:200;background:rgba(255,251,254,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);height:var(--nh);display:flex;align-items:center}
-.nl{display:flex;gap:5px;padding:0 .85rem;overflow-x:auto;scrollbar-width:none;width:100%}
-.nl::-webkit-scrollbar{display:none}
-.nb{white-space:nowrap;flex-shrink:0;background:transparent;border:1px solid var(--bdr);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;color:var(--mt);cursor:pointer;touch-action:manipulation}
-.nb.on{background:var(--pk);color:#fff;border-color:var(--pk)}
-.nb:active{opacity:.6}
+/* APP */
+.app{display:none}.app.show{display:block}
 
-.mw{position:relative;height:300px;border-bottom:1px solid var(--bdr);overflow:hidden;touch-action:none;background:#a8d4e8}
-#sm{width:100%;height:100%;display:block;cursor:grab;user-select:none}
-#sm:active{cursor:grabbing}
-.mtt{position:absolute;background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--tx);pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.15);white-space:nowrap;z-index:50;display:none;transform:translate(-50%,-100%);margin-top:-14px;max-width:180px;white-space:normal}
-.mtt small{display:block;font-size:10px;font-weight:400;color:var(--mt);margin-top:2px}
-.mnv{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:20}
-.mnb{background:rgba(255,255,255,.95);border:1px solid rgba(200,150,175,.3);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:600;font-family:'Noto Sans KR',sans-serif;color:var(--mt);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);touch-action:manipulation;transition:all .15s}
-.mnb.on{background:var(--pk);color:#fff;border-color:var(--pk)}
-.mnb:active{opacity:.7}
-.mzm{position:absolute;right:10px;top:10px;z-index:20;display:flex;flex-direction:column;gap:3px}
-.mzb{width:30px;height:30px;background:rgba(255,255,255,.95);border:1px solid rgba(200,150,175,.3);border-radius:6px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.1);touch-action:manipulation;color:var(--tx)}
-.mzb:active{opacity:.6}
-.mreset{position:absolute;left:10px;top:10px;z-index:20}
-.mreset button{background:rgba(255,255,255,.95);border:1px solid rgba(200,150,175,.3);border-radius:6px;padding:5px 8px;font-size:10px;font-weight:600;font-family:'Noto Sans KR',sans-serif;color:var(--mt);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1);touch-action:manipulation}
-.mreset button:active{opacity:.6}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;background:rgba(255,251,254,0.97);border-bottom:1px solid rgba(231,84,128,0.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-btn{flex:1;padding:11px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-btn.on{color:var(--pk);font-weight:700;border-bottom-color:var(--pk)}
 
-.mn{max-width:480px;margin:0 auto;padding:1.3rem 1rem 2.5rem}
-.sc{display:none}
-.sc.on{display:block}
-.dh{margin-bottom:1.1rem;padding-bottom:.9rem;border-bottom:1px solid var(--bdr)}
-.dh h2{font-size:17px;font-weight:700;margin-bottom:3px}
-.dh h2 em{color:var(--pk);font-style:normal}
-.dh p{font-size:12px;color:var(--mt)}
-.tp{background:#fff8fb;border-left:3px solid var(--pk);border-radius:0 8px 8px 0;padding:.75rem .9rem;font-size:12px;color:#6a3050;line-height:1.7;margin-bottom:1.1rem}
-.tp b{color:var(--tx)}
+/* MAP */
+#map{width:100%;height:35vh;margin-top:46px}
+.map-wrap{position:relative}
+.my-loc-btn{position:absolute;top:56px;right:10px;z-index:1000;width:40px;height:40px;border-radius:50%;border:2px solid rgba(231,84,128,0.5);background:rgba(255,251,254,0.95);color:var(--pk);font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:all 0.2s;-webkit-user-select:none;user-select:none}
+.my-loc-btn:active{transform:scale(0.9)}
+.my-loc-btn.tracking{color:#2878c8;border-color:rgba(40,120,200,0.6);animation:pulse-loc 2s infinite}
+@keyframes pulse-loc{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,0.15)}50%{box-shadow:0 0 14px rgba(40,120,200,0.5)}}
+
+/* CONTENT */
+.content{padding:14px;padding-bottom:80px;max-width:480px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+
+/* DAY HEADER */
+.dh{font-size:17px;font-weight:900;color:var(--pk);margin-bottom:3px}
+.ds{font-size:11px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+
+/* TIP */
+.tp{background:#fff8fb;border-left:3px solid var(--pk);border-radius:0 8px 8px 0;padding:.7rem .85rem;font-size:12px;color:#6a3050;line-height:1.7;margin-bottom:14px}
+.tp b{color:var(--text)}
 .tpt{background:#f0faf9;border-color:var(--tl);color:#1a4a48}
 .tpp{background:#f8f4ff;border-color:var(--pu);color:#3a2a60}
 
-.tl{position:relative;padding-left:52px}
-.tl::before{content:'';position:absolute;left:19px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(to bottom,var(--pkl),#d0f0ee)}
-.ti{position:relative;margin-bottom:1rem;cursor:pointer}
-.tt{position:absolute;left:-52px;top:10px;width:42px;font-size:11px;font-weight:700;color:var(--mt);text-align:right}
-.td{position:absolute;left:-25px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--pk);border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--pk);transition:transform .15s}
-.ti:active .td{transform:scale(1.4)}
-.df{background:var(--am);box-shadow:0 0 0 1.5px var(--am)}
-.db{background:var(--tl);box-shadow:0 0 0 1.5px var(--tl)}
-.dc{background:var(--pu);box-shadow:0 0 0 1.5px var(--pu)}
-.dw{background:var(--bl);box-shadow:0 0 0 1.5px var(--bl)}
-.ds{background:var(--pk);box-shadow:0 0 0 1.5px var(--pk)}
-.dbus{background:#aaa;box-shadow:0 0 0 1.5px #aaa}
-.tc{background:var(--bg2);border:1px solid var(--bdr);border-radius:10px;padding:.8rem .95rem;transition:transform .1s}
-.ti:active .tc{transform:scale(.98)}
-.tn{font-size:14px;font-weight:700;margin-bottom:3px}
-.tx{font-size:12px;color:var(--mt);line-height:1.6;margin-bottom:7px}
-.mh{font-size:11px;color:var(--rs);margin-top:4px}
-.tgs{display:flex;gap:5px;flex-wrap:wrap}
-.tg{font-size:11px;padding:2px 8px;border-radius:5px;font-weight:500;border:1px solid transparent}
-.gp{background:#fff0f6;color:var(--pk);border-color:#ffc8db}
-.gt{background:#f0faf9;color:var(--tl);border-color:#a0ddd8}
-.ga{background:#fff8f0;color:var(--am);border-color:#f5c888}
-.gb{background:#f0f6ff;color:var(--bl);border-color:#a0c4f0}
-.gu{background:#f8f4ff;color:var(--pu);border-color:#c8b8f0}
-.gg{background:#f5f5f5;color:#888;border-color:#ddd}
-.gn{background:#fff0f0;color:#d03030;border-color:#f0b0b0}
-.ig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.1rem}
-.ic{background:var(--bg2);border:1px solid var(--bdr);border-radius:10px;padding:.85rem}
-.il{font-size:11px;color:var(--mt);margin-bottom:3px}
+/* TIMELINE */
+.st{display:flex;gap:8px;padding:9px 6px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:background .15s}
+.st:active,.st.on{background:rgba(231,84,128,0.06);border-color:rgba(231,84,128,0.2)}
+.sl{display:flex;flex-direction:column;align-items:center;min-width:46px}
+.st-t{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.st-d{width:9px;height:9px;border-radius:50%;border:2px solid var(--pk);background:var(--bg);flex-shrink:0}
+.st-l{width:1.5px;flex:1;background:#f0e0e8;margin-top:3px}
+.st:last-child .st-l{display:none}
+.sr{flex:1;min-width:0}
+.sn{font-size:13px;font-weight:700;margin-bottom:1px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.so{font-size:10px;color:var(--muted);margin-bottom:2px}
+.sm{font-size:11px;color:#999;line-height:1.45}
+.tg{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:700;white-space:nowrap}
+.t-food{background:rgba(224,123,26,0.15);color:#e07b1a}
+.t-bar{background:rgba(44,181,170,0.15);color:#2cb5aa}
+.t-cafe{background:rgba(124,92,191,0.15);color:#7c5cbf}
+.t-walk{background:rgba(40,120,200,0.15);color:#2878c8}
+.t-sleep{background:rgba(231,84,128,0.15);color:#e75480}
+.t-bus{background:rgba(150,150,150,0.15);color:#888}
+.t-bday{background:rgba(231,76,60,0.2);color:#e74c3c}
+.t-hj{background:rgba(241,196,15,0.2);color:#c49a00}
+.d-food{border-color:#e07b1a}.d-bar{border-color:#2cb5aa}.d-cafe{border-color:#7c5cbf}
+.d-walk{border-color:#2878c8}.d-sleep{border-color:#e75480}.d-bus{border-color:#aaa}.d-hj{border-color:#c49a00}
+
+/* MAP LINK */
+.mh a{font-size:11px;color:var(--pk);text-decoration:none;margin-top:4px;display:inline-block}
+.mh{font-size:11px;color:rgba(231,84,128,0.7);margin-top:4px}
+
+/* INFO */
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ic{background:#fff;border:1px solid rgba(231,84,128,0.15);border-radius:10px;padding:.85rem}
+.il{font-size:11px;color:var(--muted);margin-bottom:3px}
 .iv{font-size:14px;font-weight:600}
 .wh{font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:.6rem;margin-top:1.2rem}
-@media(min-width:640px){.mw{height:360px}.mn{padding:1.6rem 1.25rem 3rem}}
+
+/* LEAFLET OVERRIDES */
+.leaflet-popup-content-wrapper{background:#fff!important;color:var(--text)!important;border-radius:10px!important;border:1px solid rgba(231,84,128,0.2)!important;box-shadow:0 4px 20px rgba(0,0,0,0.12)!important}
+.leaflet-popup-tip{background:#fff!important}
+.leaflet-popup-content{font-family:'Noto Sans KR',sans-serif!important;font-size:12px!important;line-height:1.5!important;margin:8px 12px!important}
+.leaflet-popup-content b{color:var(--text)}
+.leaflet-popup-content span{color:var(--muted)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:11px;border-top:1px solid rgba(231,84,128,0.1)}
+
+@media(min-width:901px){
+  #map{height:100vh;position:fixed;top:0;left:0;width:50%;margin-top:0}
+  .nav{left:50%}
+  .content{margin-left:50%;padding:20px 28px;padding-top:65px;max-width:none}
+}
 </style>
 </head>
 <body>
 
-<section class="hero">
-  <span class="flowers">🌸 🎂 🌊 🥂 🌸</span>
-  <p class="hero-ey">Happy Birthday</p>
-  <h1 class="hero-h1">유니야, 생일 축하해 <em>💕</em></h1>
-  <p class="hero-p">생일 선물로 준비한<br>속초 2박 3일 여행 🎁</p>
-  <div class="pills">
-    <span class="pill pp">🛫 3.28(금) ~ 3.30(일)</span>
-    <span class="pill pt">인천 → 속초</span>
-    <span class="pill pa">뚜벅이 여행</span>
+<!-- HERO -->
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <div class="hero-sub">from 쭈니 💌</div>
+    <div class="hero-name">유니야</div>
+    <div class="hero-title">생일 축하해 💕</div>
+    <div class="hero-emoji">🌸 🎂 🌊 🥂 🌸</div>
+    <div class="dates">
+      <span>🛫 3월 28일 (금)</span>
+      <span>→</span>
+      <span>3월 30일 (일) 🌅</span>
+    </div>
   </div>
-</section>
-
-<nav class="nw">
-  <div class="nl">
-    <button class="nb on" onclick="showTab('d0',0)">🌙 Day1 3/28목</button>
-    <button class="nb"    onclick="showTab('d1',1)">☀️ Day2 3/29토</button>
-    <button class="nb"    onclick="showTab('d2',2)">🌅 Day3 3/30일</button>
-    <button class="nb"    onclick="showTab('inf',3)">📋 정보</button>
-    <button class="nb"    onclick="showTab('wsh',4)">📌 위시</button>
-  </div>
-</nav>
-
-<div class="mw" id="mwrap">
-  <svg id="sm" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div class="mtt" id="mtt"></div>
-  <div class="mreset"><button onclick="resetView()">전체보기</button></div>
-  <div class="mzm">
-    <button class="mzb" onclick="doZoom(1.4)">+</button>
-    <button class="mzb" onclick="doZoom(0.72)">−</button>
-  </div>
-  <div class="mnv">
-    <button class="mnb on" onclick="switchDay(0,this)">Day1</button>
-    <button class="mnb"    onclick="switchDay(1,this)">Day2</button>
-    <button class="mnb"    onclick="switchDay(2,this)">Day3</button>
-  </div>
+  <div class="arrow" onclick="startApp()">👉 일정 보기</div>
 </div>
 
-<main class="mn">
+<!-- APP -->
+<div class="app" id="appSection">
+  <div class="nav">
+    <div class="nav-btn on"  data-t="d1">☀️ 3/29 토요일</div>
+    <div class="nav-btn"     data-t="d2">🌅 3/30 일요일</div>
+    <div class="nav-btn"     data-t="inf">📋 정보</div>
+    <div class="nav-btn"     data-t="wsh">📌 위시</div>
+  </div>
+  <div class="map-wrap">
+    <div id="map"></div>
+    <button class="my-loc-btn" id="locBtn" title="내 위치">📍</button>
+  </div>
+  <div class="content">
 
-  <!-- DAY 0 -->
-  <section id="d0" class="sc on">
-    <div class="dh">
-      <h2>Day 1 — 도착 &amp; 첫 잔 <em>🍶</em></h2>
-      <p>밤 11시 도착 · 바로 노포 술집 직행</p>
+    <!-- DAY 1 -->
+    <div class="sec on" id="d1">
+      <div class="dh">토요일 — 속초 다 먹고 다 보기 🌊</div>
+      <div class="ds">해장→아바이→시장→해변→대포항→🎂생일 2차→써밋베이</div>
+      <div class="tp">오늘 많이 걸어다녀야 하니까 체크아웃할 때 짐은 호텔에 맡겨두고 가볍게 다니자. 저녁에 써밋베이 체크인하는 거 잊지 마!</div>
+      <div id="l1"></div>
     </div>
-    <div class="tp">밤 11시 도착이니까 어차피 밥집은 다 닫았을 거야. 짐만 딱 내려두고 걸어서 5분인 백수씨 바로 가자. 첫날부터 속초 감성 제대로 느껴보자!</div>
-    <div class="tl">
-      <div class="ti" onclick="focusPoi(0,0)">
-        <div class="tt">22:00</div><div class="td dw"></div>
-        <div class="tc">
-          <div class="tn">🚌 속초 터미널 도착</div>
-          <div class="tx">터미널에서 카시오 호텔까지 걸으면 15분, 택시 타면 5분이야. 짐 내려두고 바로 출발하자.</div>
-          <div class="tgs"><span class="tg gb">이동</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(0,1)">
-        <div class="tt">23:00</div><div class="td db"></div>
-        <div class="tc">
-          <div class="tn">🍶 백수씨 심야식당</div>
-          <div class="tx">호텔에서 걸어서 5분. 오래된 건물 리모델링한 진짜 노포 감성 술집이야. 야외 자리에서 불쇼 보면서 먹는 거 분위기 진짜 좋다고 해서 찾아봤어. 금·토는 새벽 3시까지 해!</div>
-          <div class="tgs"><span class="tg gt">술집</span><span class="tg gp">노포 감성</span><span class="tg gp">새벽 3시까지</span></div>
-          <div class="mh"><a href="https://naver.me/GbcnjuM4" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(0,2)">
-        <div class="tt">01:00</div><div class="td ds"></div>
-        <div class="tc">
-          <div class="tn">🏨 카시오 호텔</div>
-          <div class="tx">오늘은 여기서! 내일 하루 엄청 많이 걸어다닐 거니까 푹 자야 해.</div>
-          <div class="tgs"><span class="tg gu">1박 숙소</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- DAY 1 -->
-  <section id="d1" class="sc">
-    <div class="dh">
-      <h2>Day 2 — 속초 다 먹고 다 보기 <em>🌊</em></h2>
-      <p>해장→아바이→시장→해변→대포항→🎂생일 2차→써밋베이</p>
+    <!-- DAY 2 -->
+    <div class="sec" id="d2">
+      <div class="dh">일요일 — 아쉽지만 마지막 날 🌅</div>
+      <div class="ds">17:40 속초터미널 버스 · 15:30까지 터미널 도착 목표</div>
+      <div class="tp">버스가 17:40이라 오후엔 빠듯해. 오전에 여유있게 즐기고, 점심 먹고 시장 들러서 뭐 좀 사고 터미널 가면 딱 맞을 것 같아서 이렇게 짰어!</div>
+      <div id="l2"></div>
     </div>
-    <div class="tp">오늘 많이 걸어다녀야 하니까 체크아웃할 때 짐은 호텔에 맡겨두고 가볍게 다니자. 저녁에 써밋베이 체크인하는 거 잊지 마!</div>
-    <div class="tl">
-      <div class="ti" onclick="focusPoi(1,0)">
-        <div class="tt">11:00</div><div class="td df"></div>
-        <div class="tc">
-          <div class="tn">🍲 뚝배기섭국 — 해장</div>
-          <div class="tx">섭이 속초 사투리로 자연산 홍합이래. 여기서만 먹을 수 있는 거라 찾아봤어. 뚝배기에 끓여 나오는데 얼큰하고 시원해서 해장 딱이라는 후기가 많더라. 오전 7시부터 오픈이야.</div>
-          <div class="tgs"><span class="tg ga">해장</span><span class="tg gp">속초 특산</span><span class="tg gp">구글 4.4</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,1)">
-        <div class="tt">12:30</div><div class="td dw"></div>
-        <div class="tc">
-          <div class="tn">⛵ 아바이마을 &amp; 갯배</div>
-          <div class="tx">줄로 잡아당기는 배 타고 청호동으로 건너가는 건데 왕복 1,000원밖에 안 해. 거기서 아바이순대도 먹고, 드라마 가을동화 찍은 곳이기도 해서 사진 명소야.</div>
-          <div class="tgs"><span class="tg gb">산책</span><span class="tg gp">갯배 500원</span><span class="tg gp">포토스팟</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,2)">
-        <div class="tt">13:30</div><div class="td df"></div>
-        <div class="tc">
-          <div class="tn">🦑 속초중앙시장 — 황부자 튀김</div>
-          <div class="tx">해장하고 나서 시장 구경하면서 간식으로 먹자. 오징어순대, 누룽지오징어순대 여기서 꼭 먹어봐야 해. 속초 오면 여기 필수라고 다들 얘기하더라고.</div>
-          <div class="tgs"><span class="tg ga">간식</span><span class="tg gp">속초 명물</span></div>
-          <div class="mh"><a href="https://naver.me/5BvX0Xsy" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,3)">
-        <div class="tt">15:00</div><div class="td dc"></div>
-        <div class="tc">
-          <div class="tn">🌊 영금정 산책 &amp; 카페 우디</div>
-          <div class="tx">속초 등대 있는 영금정 산책로가 24시간 개방이고 무료야. 바로 옆에 카페 우디가 있는데 창문으로 바다 보이는 뷰가 좋다고 해서 골랐어. 블랙세서미 라떼가 시그니처래.</div>
-          <div class="tgs"><span class="tg gb">해안 산책</span><span class="tg gu">카페</span><span class="tg gp">오션뷰</span></div>
-          <div class="mh"><a href="https://naver.me/xnn0IroI" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,4)">
-        <div class="tt">17:00</div><div class="td dw"></div>
-        <div class="tc">
-          <div class="tn">🎡 속초해수욕장 &amp; 속초아이</div>
-          <div class="tx">해변 따라 걷다가 대관람차 타자. 15분짜리인데 12,000원이야. 노을 질 때 타면 뷰가 완전 예쁘다고 해서 시간 이렇게 잡았어.</div>
-          <div class="tgs"><span class="tg gb">해변</span><span class="tg gp">노을 뷰 추천</span></div>
-          <div class="mh"><a href="https://naver.me/GxR1YQ9o" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,5)">
-        <div class="tt">19:00</div><div class="td df"></div>
-        <div class="tc">
-          <div class="tn">🐟 민재아빠 횟집 (대포항)</div>
-          <div class="tx">구글 리뷰 엄청 찾아봤는데 여기가 진짜 신뢰할 수 있는 집이더라. 바가지 없고 재료 안 아끼는 걸로 유명해. 미리 예약해야 해 — 010-6370-2660.</div>
-          <div class="tgs"><span class="tg ga">저녁</span><span class="tg gp">예약 필수</span><span class="tg gp">구글 4.8</span></div>
-          <div class="mh"><a href="https://naver.me/I5cheDg4" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,6)">
-        <div class="tt">21:00</div><div class="td db"></div>
-        <div class="tc">
-          <div class="tn">🎂 히모노야 — 유니 생일 2차!</div>
-          <div class="tx">생선을 전통 일본식으로 구워주는 이자카야인데 분위기가 진짜 좋아 보여서 골랐어. 예약할 때 유니 생일이라고 말해두면 뭔가 해줄 수도 있대. 수~일 오후 6시 오픈!</div>
-          <div class="tgs"><span class="tg gt">이자카야</span><span class="tg gn">🎂 생일 2차</span></div>
-          <div class="mh"><a href="https://naver.me/F6l78807" target="_blank" style="color:var(--rs);text-decoration:none">📍 네이버 지도로 보기 →</a></div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(1,7)">
-        <div class="tt">23:00</div><div class="td ds"></div>
-        <div class="tc">
-          <div class="tn">🏨 써밋베이 이동 &amp; 체크인</div>
-          <div class="tx">히모노야에서 택시로 10분이야. 영랑호 바로 앞이라 방에서 호수 야경이 보여. 오늘 생일 마무리는 여기서 하자!</div>
-          <div class="tgs"><span class="tg gu">2박 숙소</span><span class="tg gp">영랑호 뷰</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- DAY 2 -->
-  <section id="d2" class="sc">
-    <div class="dh">
-      <h2>Day 3 — 아쉽지만 마지막 날 <em>🌅</em></h2>
-      <p>17:40 속초터미널 버스 · 15:30까지 터미널 도착 목표</p>
+    <!-- INFO -->
+    <div class="sec" id="inf">
+      <div class="dh">📋 숙소 &amp; 이동 정보</div>
+      <div class="ds">미리 알아둬야 할 것들</div>
+      <div class="ig">
+        <div class="ic"><div class="il">1박 숙소</div><div class="iv">카시오 호텔</div></div>
+        <div class="ic"><div class="il">2박 숙소</div><div class="iv">써밋베이</div></div>
+        <div class="ic"><div class="il">써밋베이 주소</div><div class="iv" style="font-size:12px">영랑해안8길 11</div></div>
+        <div class="ic"><div class="il">귀가 버스</div><div class="iv">일 17:40 출발</div></div>
+      </div>
+      <div class="tp"><b>🚶 이동 동선</b><br>터미널, 중앙시장, 속초해수욕장, 영금정은 다 걸어서 15~20분 거리야. 대포항이랑 써밋베이만 택시 타면 되고 5,000~8,000원 정도 나와. 시내버스 9번, 9-1번도 주요 관광지 다 지나가니까 참고해!</div>
+      <div class="tp tpt"><b>🎂 생일 챙기기</b><br>민재아빠 횟집이랑 히모노야 예약할 때 유니 생일이라고 미리 얘기해두자. 중앙시장 근처에 케이크 파는 데 있으니까 미니 케이크 사서 이자카야에 들고 가도 될 것 같아!</div>
+      <div class="tp tpp"><b>🌡️ 날씨</b><br>3월 말 속초 낮은 10~13°C인데 바닷바람이 생각보다 많이 세. 얇은 패딩이나 바람막이 꼭 챙겨와!</div>
     </div>
-    <div class="tp">버스가 17:40이라 오후엔 빠듯해. 오전에 여유있게 즐기고, 점심 먹고 시장 들러서 뭐 좀 사고 터미널 가면 딱 맞을 것 같아서 이렇게 짰어!</div>
-    <div class="tl">
-      <div class="ti" onclick="focusPoi(2,0)">
-        <div class="tt">09:00</div><div class="td dc"></div>
-        <div class="tc">
-          <div class="tn">☕ 영랑호 산책 &amp; 스타벅스 20층</div>
-          <div class="tx">써밋베이 나오면 바로 영랑호 둘레길이야. 아침에 호수 산책하고, 영랑호리조트 20층 스타벅스 올라가자. 동해랑 설악산이랑 영랑호가 다 보이는 뷰라서 꼭 가보고 싶었어.</div>
-          <div class="tgs"><span class="tg gb">호수 산책</span><span class="tg gu">카페</span><span class="tg gp">뷰 맛집</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(2,1)">
-        <div class="tt">11:00</div><div class="td df"></div>
-        <div class="tc">
-          <div class="tn">🥪 온더밀스 브런치</div>
-          <div class="tx">홍게카츠산도가 시그니처인데 속초 재료 써서 만드는 거래. 인테리어도 감성 있어서 찾아봤어. 일요일은 문을 닫으니까 토요일에 가는 걸로 바꿨어!</div>
-          <div class="tgs"><span class="tg ga">브런치</span><span class="tg gp">감성 카페</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(2,2)">
-        <div class="tt">13:00</div><div class="td dw"></div>
-        <div class="tc">
-          <div class="tn">🛍️ 속초중앙시장 기념품 쇼핑</div>
-          <div class="tx">속초명란젓이랑 황부자 튀김 포장해 가자. 여기서 터미널까지 걸어서 15분이니까 무거운 거 사도 괜찮아!</div>
-          <div class="tgs"><span class="tg gb">쇼핑</span><span class="tg gp">기념품</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-      <div class="ti" onclick="focusPoi(2,3)">
-        <div class="tt">15:30</div><div class="td dbus"></div>
-        <div class="tc">
-          <div class="tn">🚌 속초터미널 → 인천 출발</div>
-          <div class="tx">17:40 버스. 터미널 편의점에서 간식 사서 버스에서 같이 먹으면서 가자. 인천 도착은 약 19:50이야.</div>
-          <div class="tgs"><span class="tg gg">귀가 버스</span><span class="tg gp">17:40 출발</span></div>
-          <div class="mh">지도 마커 클릭 →</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- INFO -->
-  <section id="inf" class="sc">
-    <div class="dh"><h2>📋 숙소 &amp; 이동 정보</h2><p>미리 알아둬야 할 것들</p></div>
-    <div class="ig">
-      <div class="ic"><div class="il">1박 숙소</div><div class="iv">카시오 호텔</div></div>
-      <div class="ic"><div class="il">2박 숙소</div><div class="iv">써밋베이</div></div>
-      <div class="ic"><div class="il">써밋베이 주소</div><div class="iv" style="font-size:12px">영랑해안8길 11</div></div>
-      <div class="ic"><div class="il">귀가 버스</div><div class="iv">일 17:40 출발</div></div>
+    <!-- WISH -->
+    <div class="sec" id="wsh">
+      <div class="dh">📌 시간 되면 가고 싶은 곳</div>
+      <div class="ds">찾아봤는데 일정에 못 넣은 것들</div>
+      <div style="font-size:13px;font-weight:700;color:var(--am);margin:12px 0 6px">🍽 더 가보고 싶은 맛집</div>
+      <div id="lwr"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--pu);margin:16px 0 6px">☕ 가보고 싶은 카페</div>
+      <div id="lwc"></div>
     </div>
-    <div class="tp"><b>🚶 이동 동선</b><br>터미널, 중앙시장, 속초해수욕장, 영금정은 다 걸어서 15~20분 거리야. 대포항이랑 써밋베이만 택시 타면 되고 5,000~8,000원 정도 나와. 시내버스 9번, 9-1번도 주요 관광지 다 지나가니까 참고해!</div>
-    <div class="tp tpt"><b>🎂 생일 챙기기</b><br>민재아빠 횟집이랑 히모노야 예약할 때 유니 생일이라고 미리 얘기해두자. 그리고 중앙시장 근처에 케이크 파는 데 있으니까 미니 케이크 사서 이자카야에 들고 가도 될 것 같아!</div>
-    <div class="tp tpp"><b>🌡️ 날씨</b><br>3월 말 속초 낮은 10~13°C인데 바닷바람이 생각보다 많이 세. 얇은 패딩이나 바람막이 꼭 챙겨와!</div>
-  </section>
 
-  <section id="wsh" class="sc">
-    <div class="dh"><h2>📌 시간 되면 가고 싶은 곳</h2><p>찾아봤는데 일정에 못 넣은 것들</p></div>
-    <div class="wh" style="color:var(--am)">🍽 더 가보고 싶은 맛집</div>
-    <div class="tc" style="margin-bottom:.6rem">
-      <div class="tn">🐙 88생선구이</div>
-      <div class="tx">속초 중앙부두길 노포인데 모둠생선구이 1인분에 17,000원이야. 항상 줄 서는 집이라고 해서 가보고 싶었는데 일정에 못 넣었어. 일찍 가야 할 것 같아.</div>
-      <div class="tgs"><span class="tg ga">노포</span><span class="tg gp">웨이팅 있음</span></div>
-    </div>
-    <div class="tc" style="margin-bottom:1.2rem">
-      <div class="tn">🦀 속초 게장백반</div>
-      <div class="tx">시내에 있어서 걸어갈 수 있고, 간장게장이 유명한 집이야. 다음에 또 오면 꼭 가보자.</div>
-      <div class="tgs"><span class="tg ga">맛집</span></div>
-    </div>
-    <div class="wh" style="color:var(--pu)">☕ 가보고 싶은 카페</div>
-    <div class="tc" style="margin-bottom:.6rem">
-      <div class="tn">🌊 어나더블루</div>
-      <div class="tx">장사해안길에 있는 오션뷰 카페야. 2층 창가 자리가 바다 잘 보인다고 해서 알아뒀어. 걸어서 갈 수 있어.</div>
-      <div class="tgs"><span class="tg gu">카페</span><span class="tg gb">오션뷰</span></div>
-    </div>
-    <div class="tc" style="margin-bottom:.6rem">
-      <div class="tn">🏯 흰다정</div>
-      <div class="tx">속초 중앙로에 있는 빙수 전문점. 코코넛 빙수가 시그니처래. 여름에는 웨이팅이 장난 아니라는데 3월이면 좀 괜찮을 것 같아.</div>
-      <div class="tgs"><span class="tg gu">디저트</span><span class="tg gt">빙수</span></div>
-    </div>
-    <div class="tc">
-      <div class="tn">🏔️ 시드누아 속초점</div>
-      <div class="tx">설악산 보이는 뷰 카페인데 감자빵이 유명해. 근데 버스 타야 가는 거라 이번엔 일정에 못 넣었어. 다음에!</div>
-      <div class="tgs"><span class="tg gu">카페</span><span class="tg gp">감자빵</span></div>
-    </div>
-  </section>
-
-</main>
+  </div>
+  <footer>쭈니가 유니를 위해 준비한 속초 여행 🎂 생일 축하해 💕</footer>
+</div>
 
 <script>
-(function () {
-  var NS = 'http://www.w3.org/2000/svg';
+/* ===== 장소 데이터 ===== */
+var D0 = [
+  {t:'22:00',g:'walk',e:'🚌',n:'속초 버스터미널 도착',     l:'동해대로 3988',                  m:'터미널에서 카시오 호텔까지 걸으면 15분, 택시 타면 5분이야. 짐 내려두고 바로 출발하자.',          la:38.1905,lo:128.5987},
+  {t:'23:00',g:'bar', e:'🍶',n:'백수씨 심야식당',           l:'장안로2길 14',                   m:'호텔에서 걸어서 5분. 오래된 건물 리모델링한 진짜 노포 감성 술집이야. 야외 자리에서 불쇼 보면서 먹는 거 분위기 진짜 좋다고 해서 찾아봤어. 금·토는 새벽 3시까지 해!', la:38.2108,lo:128.5902, lnk:'https://naver.me/GbcnjuM4'},
+  {t:'01:00',g:'sleep',e:'🏨',n:'카시오 호텔 체크인',        l:'1박 숙소',                       m:'오늘은 여기서! 내일 하루 엄청 많이 걸어다닐 거니까 푹 자야 해.',                                la:38.2088,lo:128.5878}
+];
 
-  /* ── 지도 좌표 설정 ──
-     실제 속초 위경도 기반. 속초는 동쪽이 동해, 서쪽이 설악산 방향.
-     영랑호(북서), 청초호(중앙), 속초해수욕장(동해안) 실제 위치 반영.
-  */
-  var B = { lng0:128.556, lng1:128.616, lat0:38.158, lat1:128.224 };
-  // lat1 수정
-  B.lat1 = 38.224;
-  var W = 640, H = 340;
+var D1 = [
+  {t:'11:00',g:'food', e:'🍲',n:'뚝배기섭국 — 해장',        l:'중앙로 315 1층',                 m:'섭이 속초 사투리로 자연산 홍합이래. 여기서만 먹을 수 있는 거라 찾아봤어. 뚝배기에 끓여 나오는데 얼큰하고 시원해서 해장 딱이라는 후기가 많더라. 오전 7시부터 오픈이야.',    la:38.2168,lo:128.5931},
+  {t:'12:30',g:'walk', e:'⛵',n:'아바이마을 & 갯배 체험',    l:'청호동 갯배 선착장',              m:'줄로 잡아당기는 배 타고 청호동으로 건너가는 건데 왕복 1,000원밖에 안 해. 거기서 아바이순대도 먹고, 드라마 가을동화 찍은 곳이기도 해서 사진 명소야.',                      la:38.2030,lo:128.5929},
+  {t:'13:30',g:'food', e:'🦑',n:'황부자 튀김',               l:'중앙로147번길 16 속초관광수산시장', m:'해장하고 나서 시장 구경하면서 간식으로 먹자. 오징어순대, 누룽지오징어순대 여기서 꼭 먹어봐야 해. 속초 오면 여기 필수라고 다들 얘기하더라고.',                        la:38.2049,lo:128.5899, lnk:'https://naver.me/5BvX0Xsy'},
+  {t:'15:00',g:'cafe', e:'🌊',n:'영금정 산책 & 카페 우디',   l:'영랑해안길 163',                 m:'속초 등대 있는 영금정 산책로가 24시간 개방이고 무료야. 바로 옆에 카페 우디가 있는데 창문으로 바다 보이는 뷰가 좋다고 해서 골랐어. 블랙세서미 라떼가 시그니처래.',         la:38.2166,lo:128.5952, lnk:'https://naver.me/xnn0IroI'},
+  {t:'17:00',g:'walk', e:'🎡',n:'속초해수욕장 & 속초아이',   l:'청호해안길 2',                   m:'해변 따라 걷다가 대관람차 타자. 15분짜리인데 12,000원이야. 노을 질 때 타면 뷰가 완전 예쁘다고 해서 시간 이렇게 잡았어.',                                                  la:38.1908,lo:128.6028, lnk:'https://naver.me/GxR1YQ9o'},
+  {t:'19:00',g:'food', e:'🐟',n:'민재아빠 횟집',             l:'대포항희망길 71 B동 6호',         m:'구글 리뷰 엄청 찾아봤는데 여기가 진짜 신뢰할 수 있는 집이더라. 바가지 없고 재료 안 아끼는 걸로 유명해. 미리 예약해야 해 — 010-6370-2660.',                            la:38.1747,lo:128.6071, lnk:'https://naver.me/I5cheDg4'},
+  {t:'21:00',g:'bar',  e:'🎂',n:'히모노야 — 유니 생일 2차!', l:'중앙로143번길 6 1층',             m:'생선을 전통 일본식으로 구워주는 이자카야인데 분위기가 진짜 좋아 보여서 골랐어. 예약할 때 유니 생일이라고 말해두면 뭔가 해줄 수도 있대. 수~일 오후 6시 오픈!',           la:38.2038,lo:128.5908, lnk:'https://naver.me/F6l78807'},
+  {t:'23:00',g:'sleep',e:'🏨',n:'써밋베이 이동 & 체크인',    l:'영랑해안9길 24',                 m:'히모노야에서 택시로 10분이야. 영랑호 바로 앞이라 방에서 호수 야경이 보여. 오늘 생일 마무리는 여기서 하자!',                                                               la:38.2167,lo:128.5941}
+];
 
-  function px(lng) { return (lng - B.lng0) / (B.lng1 - B.lng0) * W; }
-  function py(lat) { return (1 - (lat - B.lat0) / (B.lat1 - B.lat0)) * H; }
+var D2 = [
+  {t:'09:00',g:'cafe', e:'☕',n:'영랑호 산책 & 스타벅스 20층',l:'영랑호반길 170',                m:'써밋베이 나오면 바로 영랑호 둘레길이야. 아침에 호수 산책하고, 영랑호리조트 20층 스타벅스 올라가자. 동해랑 설악산이랑 영랑호가 다 보이는 뷰라서 꼭 가보고 싶었어.',    la:38.2134,lo:128.5774},
+  {t:'11:00',g:'food', e:'🥪',n:'온더밀스 브런치',            l:'교동 767-153',                   m:'홍게카츠산도가 시그니처인데 속초 재료 써서 만드는 거래. 인테리어도 감성 있어서 찾아봤어. 일요일은 문을 닫으니까 토요일에 가는 걸로 바꿨어!',                           la:38.2001,lo:128.5746},
+  {t:'13:00',g:'walk', e:'🛍️',n:'속초중앙시장 기념품 쇼핑',  l:'중앙로147번길 16',               m:'속초명란젓이랑 황부자 튀김 포장해 가자. 여기서 터미널까지 걸어서 15분이니까 무거운 거 사도 괜찮아!',                                                                    la:38.2049,lo:128.5899},
+  {t:'15:30',g:'bus',  e:'🚌',n:'속초터미널 → 인천 출발',     l:'동해대로 3988',                  m:'17:40 버스. 터미널 편의점에서 간식 사서 버스에서 같이 먹으면서 가자. 인천 도착은 약 19:50이야.',                                                                         la:38.1905,lo:128.5987}
+];
 
-  /* ── 장소 데이터 (실제 좌표) ── */
-  var DAYS = [
-    [ // Day 0
-      {lat:38.1905,lng:128.5987,nm:'속초 버스터미널',  sb:'22:00 도착',                     cl:'#2878c8',em:'🚌'},
-      {lat:38.2108,lng:128.5902,nm:'백수씨 심야식당',  sb:'장안로2길 14 · 새벽 3시까지',    cl:'#2cb5aa',em:'🍶'},
-      {lat:38.2088,lng:128.5878,nm:'카시오 호텔',      sb:'1박 숙소',                       cl:'#e75480',em:'🏨'}
-    ],
-    [ // Day 1
-      {lat:38.2168,lng:128.5931,nm:'뚝배기섭국',          sb:'해장 · 속초 자연산 홍합탕',      cl:'#e07b1a',em:'🍲'},
-      {lat:38.2030,lng:128.5929,nm:'아바이마을 갯배',      sb:'청호동 · 편도 500원',            cl:'#2878c8',em:'⛵'},
-      {lat:38.2049,lng:128.5899,nm:'황부자 튀김 (중앙시장)',sb:'오징어순대 · 홍게라면',          cl:'#e07b1a',em:'🦑'},
-      {lat:38.2166,lng:128.5952,nm:'카페 우디',            sb:'영랑해안길 163 · 오션뷰',        cl:'#7c5cbf',em:'🌊'},
-      {lat:38.1908,lng:128.6028,nm:'속초아이 대관람차',    sb:'청호해안길 2 · 12,000원',        cl:'#2878c8',em:'🎡'},
-      {lat:38.1747,lng:128.6071,nm:'민재아빠 횟집',        sb:'대포항 · 구글 4.8',              cl:'#e07b1a',em:'🐟'},
-      {lat:38.2038,lng:128.5908,nm:'히모노야',             sb:'중앙로143번길 6 · 🎂 생일 2차', cl:'#2cb5aa',em:'🎂'},
-      {lat:38.2167,lng:128.5941,nm:'써밋베이',             sb:'영랑해안9길 24 · 2박',           cl:'#e75480',em:'🏨'}
-    ],
-    [ // Day 2
-      {lat:38.2134,lng:128.5774,nm:'스타벅스 영랑호점',sb:'영랑호반길 170 · 20층 뷰',       cl:'#7c5cbf',em:'☕'},
-      {lat:38.2001,lng:128.5746,nm:'온더밀스',         sb:'교동 767-153',                   cl:'#e07b1a',em:'🥪'},
-      {lat:38.2049,lng:128.5899,nm:'속초중앙시장',     sb:'기념품 쇼핑',                    cl:'#2878c8',em:'🛍️'},
-      {lat:38.1905,lng:128.5987,nm:'속초 버스터미널',  sb:'17:40 인천행',                   cl:'#888',   em:'🚌'}
-    ]
-  ];
+var WISH_R = [
+  {t:'',g:'food',e:'🐙',n:'88생선구이',  l:'속초 중앙부두길', m:'속초 중앙부두길 노포인데 모둠생선구이 1인분에 17,000원이야. 항상 줄 서는 집이라고 해서 가보고 싶었는데 일정에 못 넣었어. 일찍 가야 할 것 같아.',la:38.2035,lo:128.5918},
+  {t:'',g:'food',e:'🦀',n:'속초 게장백반',l:'속초 시내',      m:'시내에 있어서 걸어갈 수 있고, 간장게장이 유명한 집이야. 다음에 또 오면 꼭 가보자.',la:38.2050,lo:128.5900}
+];
+var WISH_C = [
+  {t:'',g:'cafe',e:'🌊',n:'어나더블루',   l:'장사해안길',     m:'장사해안길에 있는 오션뷰 카페야. 2층 창가 자리가 바다 잘 보인다고 해서 알아뒀어. 걸어서 갈 수 있어.',la:38.2267,lo:128.5874},
+  {t:'',g:'cafe',e:'🏯',n:'흰다정',       l:'속초 중앙로',    m:'속초 중앙로에 있는 빙수 전문점. 코코넛 빙수가 시그니처래. 여름에는 웨이팅이 장난 아니라는데 3월이면 좀 괜찮을 것 같아.',la:38.2093,lo:128.5914},
+  {t:'',g:'cafe',e:'🏔️',n:'시드누아 속초점',l:'설악산 방면',  m:'설악산 보이는 뷰 카페인데 감자빵이 유명해. 근데 버스 타야 가는 거라 이번엔 일정에 못 넣었어. 다음에!',la:38.1971,lo:128.5303}
+];
 
-  var svgEl  = document.getElementById('sm');
-  var ttEl   = document.getElementById('mtt');
-  var curDay = 0;
-  var mkEls  = [];
-  var ttTmr  = null;
-  var VB     = [0, 0, W, H]; // [x, y, w, h]
+/* ===== 색상 ===== */
+var TC = {food:'#e07b1a',bar:'#2cb5aa',cafe:'#7c5cbf',walk:'#2878c8',sleep:'#e75480',bus:'#aaa',hj:'#c49a00'};
+var TN = {food:'식사',bar:'술집',cafe:'카페',walk:'산책',sleep:'숙소',bus:'버스',hj:'해장'};
 
-  function setVB(x,y,w,h){ VB=[x,y,w,h]; svgEl.setAttribute('viewBox',x+' '+y+' '+w+' '+h); }
-
-  /* ── SVG 헬퍼 ── */
-  function mk(tag, a) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in a) e.setAttribute(k, a[k]);
-    return e;
-  }
-  function txt(s, x, y, sz, fill, weight) {
-    var t = mk('text',{x:x,y:y,'font-size':sz||10,'fill':fill||'#555',
-      'text-anchor':'middle','dominant-baseline':'middle',
-      'font-family':'Noto Sans KR,sans-serif','font-weight':weight||'500'});
-    t.textContent = s;
-    return t;
-  }
-  function poly(pts, fill, stroke, sw) {
-    return mk('polygon',{points:pts.map(function(p){return px(p[0])+','+py(p[1]);}).join(' '),
-      fill:fill||'none',stroke:stroke||'none','stroke-width':sw||0,'stroke-linejoin':'round'});
-  }
-  function path(pts, stroke, sw, dash) {
-    var d = pts.map(function(p,i){return (i?'L':'M')+px(p[0])+' '+py(p[1]);}).join(' ');
-    var a = {d:d,fill:'none',stroke:stroke,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'};
-    if (dash) a['stroke-dasharray'] = dash;
-    return mk('path',a);
-  }
-  function circle(cx, cy, r, fill, stroke, sw) {
-    return mk('circle',{cx:cx,cy:cy,r:r,fill:fill||'none',stroke:stroke||'none','stroke-width':sw||0});
-  }
-  function rect(x,y,w,h,fill,rx) {
-    return mk('rect',{x:x,y:y,width:w,height:h,fill:fill,rx:rx||0});
-  }
-
-  /* ── 지도 배경 그리기 ── */
-  function buildBg() {
-    svgEl.setAttribute('viewBox','0 0 '+W+' '+H);
-    svgEl.innerHTML = '';
-
-    /* 동해 (전체 배경) */
-    svgEl.appendChild(rect(0,0,W,H,'#b0d4e8'));
-
-    /* 속초 육지 외곽선
-       실제 속초 해안선: 동쪽이 동해, 북쪽·서쪽이 내륙
-       속초시 전체 대략적 윤곽 (실제 지형 참고) */
-    var landPts = [
-      [128.556,38.224],[128.556,38.158],
-      [128.561,38.158],[128.570,38.160],[128.578,38.162],
-      [128.585,38.163],[128.592,38.164],[128.597,38.166],
-      [128.601,38.168],[128.604,38.172],[128.607,38.177],
-      [128.609,38.183],[128.610,38.189],[128.611,38.195],
-      [128.610,38.201],[128.609,38.207],[128.607,38.212],
-      [128.604,38.217],[128.601,38.220],[128.597,38.222],
-      [128.592,38.223],[128.585,38.224],[128.575,38.224],[128.565,38.224]
-    ];
-    svgEl.appendChild(poly(landPts,'#daecc8','#b8d8a0',0.8));
-
-    /* 산 지형 (설악산 방향 서쪽) — 좀 더 진한 녹색 */
-    var mtPts = [
-      [128.556,38.224],[128.556,38.190],[128.558,38.185],[128.562,38.182],
-      [128.567,38.183],[128.571,38.186],[128.573,38.192],[128.572,38.200],
-      [128.570,38.208],[128.566,38.215],[128.561,38.220],[128.558,38.223]
-    ];
-    svgEl.appendChild(poly(mtPts,'#c4e0a8','#aed090',0.5));
-
-    /* 영랑호 (북서쪽, 실제 위치) */
-    var lakePts = [
-      [128.567,38.219],[128.570,38.218],[128.574,38.216],[128.578,38.215],
-      [128.581,38.214],[128.583,38.212],[128.584,38.210],[128.582,38.208],
-      [128.579,38.207],[128.575,38.207],[128.571,38.208],[128.568,38.210],
-      [128.566,38.213],[128.566,38.216]
-    ];
-    svgEl.appendChild(poly(lakePts,'#7dc8e0','#5aabcc',1));
-    svgEl.appendChild(txt('영랑호', px(128.575), py(38.213), 9, '#1a6a8a', '600'));
-
-    /* 청초호 (중앙, 실제 위치) */
-    var lake2Pts = [
-      [128.590,38.202],[128.593,38.200],[128.596,38.198],[128.598,38.196],
-      [128.599,38.194],[128.597,38.192],[128.594,38.191],[128.591,38.191],
-      [128.588,38.193],[128.587,38.196],[128.588,38.199]
-    ];
-    svgEl.appendChild(poly(lake2Pts,'#8ecce0','#60b0cc',0.8));
-    svgEl.appendChild(txt('청초호', px(128.593), py(38.196), 8, '#1a6a8a', '600'));
-
-    /* 해안 (동해 쪽 — 파도 느낌 점선) */
-    svgEl.appendChild(path([
-      [128.606,38.221],[128.608,38.214],[128.610,38.206],[128.611,38.197],
-      [128.610,38.188],[128.608,38.178],[128.605,38.170]
-    ],'#80b8d0',1.5,'5,4'));
-
-    /* 주요 도로
-       7번 국도 (남북 메인 도로) */
-    svgEl.appendChild(path([
-      [128.605,38.168],[128.604,38.175],[128.602,38.183],[128.600,38.191],
-      [128.598,38.198],[128.596,38.205],[128.595,38.212],[128.593,38.218]
-    ],'#e8e0c0',3.5));
-    svgEl.appendChild(path([
-      [128.605,38.168],[128.604,38.175],[128.602,38.183],[128.600,38.191],
-      [128.598,38.198],[128.596,38.205],[128.595,38.212],[128.593,38.218]
-    ],'#fffbe8',1.5));
-
-    /* 중앙로 (속초 시내 동서 도로) */
-    svgEl.appendChild(path([
-      [128.578,38.208],[128.583,38.207],[128.588,38.207],[128.592,38.207],[128.597,38.207],[128.602,38.206]
-    ],'#e8e0c0',3));
-    svgEl.appendChild(path([
-      [128.578,38.208],[128.583,38.207],[128.588,38.207],[128.592,38.207],[128.597,38.207],[128.602,38.206]
-    ],'#fffbe8',1.2));
-
-    /* 조양로 */
-    svgEl.appendChild(path([
-      [128.583,38.200],[128.588,38.199],[128.593,38.198],[128.597,38.198]
-    ],'#e0dac0',2.5));
-
-    /* 대포항 방면 도로 */
-    svgEl.appendChild(path([
-      [128.598,38.190],[128.600,38.185],[128.602,38.180],[128.604,38.175]
-    ],'#e0dac0',2.5));
-
-    /* 영랑호반길 */
-    svgEl.appendChild(path([
-      [128.566,38.213],[128.567,38.210],[128.569,38.207],[128.572,38.205],
-      [128.575,38.204],[128.579,38.204],[128.583,38.205],[128.586,38.206]
-    ],'#e0dac0',2));
-
-    /* 해안도로 */
-    svgEl.appendChild(path([
-      [128.603,38.220],[128.604,38.215],[128.604,38.210],[128.605,38.203],
-      [128.604,38.197],[128.604,38.190],[128.604,38.183]
-    ],'#d0e0e8',2,'4,3'));
-
-    /* 지명 레이블 */
-    svgEl.appendChild(txt('대포항', px(128.604), py(38.174), 8, '#5a7a5a', '600'));
-    svgEl.appendChild(txt('속초해수욕장', px(128.604), py(38.194), 7, '#1a6a8a', '500'));
-    svgEl.appendChild(txt('속초시내', px(128.588), py(38.207), 8, '#7a6a5a', '500'));
-    svgEl.appendChild(txt('↑ 설악산', px(128.560), py(38.196), 8, '#4a7a4a', '500'));
-
-    /* 나침반 */
-    var cx2 = W-22, cy2 = H-22;
-    svgEl.appendChild(circle(cx2, cy2, 14, 'rgba(255,255,255,0.8)', '#ccc', 0.5));
-    svgEl.appendChild(txt('N', cx2, cy2-6, 7, '#e75480', '700'));
-    svgEl.appendChild(txt('S', cx2, cy2+8, 6, '#888', '400'));
-    svgEl.appendChild(txt('E', cx2+9, cy2+1, 6, '#888', '400'));
-    svgEl.appendChild(txt('W', cx2-9, cy2+1, 6, '#888', '400'));
-    var arr = mk('path',{d:'M'+cx2+','+(cy2-13)+'L'+(cx2-3)+','+(cy2-3)+'L'+cx2+','+(cy2+1)+'L'+(cx2+3)+','+(cy2-3)+'Z',fill:'#e75480'});
-    svgEl.appendChild(arr);
-
-    drawMarkers(curDay);
-  }
-
-  /* ── 마커 그리기 ── */
-  function drawMarkers(dayIdx) {
-    for (var i=0;i<mkEls.length;i++) if(mkEls[i].parentNode) mkEls[i].parentNode.removeChild(mkEls[i]);
-    mkEls = [];
-    var places = DAYS[dayIdx];
-    if (!places) return;
-    places.forEach(function(p, idx) {
-      var cx2 = px(p.lng), cy2 = py(p.lat);
-      var g = mk('g',{transform:'translate('+cx2+','+cy2+')'});
-      g.style.cursor = 'pointer';
-      // 핀 테일
-      var pin = mk('path',{d:'M0,12 L-4,26 L0,23 L4,26 Z',fill:p.cl,'stroke':'#fff','stroke-width':'0.8'});
-      g.appendChild(pin);
-      // 그림자
-      g.appendChild(mk('ellipse',{cx:'0',cy:'27',rx:'4',ry:'1.5',fill:'rgba(0,0,0,0.12)'}));
-      // 원
-      g.appendChild(circle(0, 0, 13, p.cl, '#fff', 2.5));
-      // 이모지
-      var et = mk('text',{'font-size':'13','text-anchor':'middle','dominant-baseline':'middle','y':'1'});
-      et.textContent = p.em;
-      g.appendChild(et);
-      // 번호
-      g.appendChild(circle(10,-10,7,'#fff',p.cl,1.5));
-      var nt = mk('text',{x:'10',y:'-9','font-size':'7.5','font-weight':'700','text-anchor':'middle','dominant-baseline':'middle','fill':p.cl,'font-family':'Noto Sans KR,sans-serif'});
-      nt.textContent = idx+1;
-      g.appendChild(nt);
-      // 이벤트
-      (function(place,gx,gy){ 
-        g.addEventListener('click',function(e){e.stopPropagation();showTip(place,gx,gy);});
-        g.addEventListener('touchend',function(e){e.preventDefault();showTip(place,gx,gy);},{passive:false});
-      })(p,cx2,cy2);
-      svgEl.appendChild(g);
-      mkEls.push(g);
+/* ===== 리스트 렌더 ===== */
+function bld(id, arr) {
+  var el = document.getElementById(id);
+  el.innerHTML = arr.map(function(s) {
+    var lnkHtml = s.lnk ? '<div class="mh"><a href="'+s.lnk+'" target="_blank">📍 네이버 지도로 보기 →</a></div>' : '<div class="mh">지도 마커 클릭 →</div>';
+    return '<div class="st" data-la="'+(s.la||'')+'" data-lo="'+(s.lo||'')+'">'
+      +'<div class="sl"><div class="st-t">'+s.t+'</div><div class="st-d d-'+s.g+'"></div><div class="st-l"></div></div>'
+      +'<div class="sr"><div class="sn">'+s.e+' '+s.n+' <span class="tg t-'+s.g+'">'+(TN[s.g]||'')+'</span></div>'
+      +'<div class="so">'+s.l+'</div><div class="sm">'+s.m+'</div>'
+      +lnkHtml+'</div></div>';
+  }).join('');
+  el.querySelectorAll('.st').forEach(function(row) {
+    row.addEventListener('click', function() {
+      var la = parseFloat(row.dataset.la), lo = parseFloat(row.dataset.lo);
+      if (la && lo) {
+        document.querySelectorAll('.st').forEach(function(x){x.classList.remove('on');});
+        row.classList.add('on');
+        mp.flyTo([la,lo], 16, {duration:0.4});
+        mkList.filter(function(m){
+          var p=m.getLatLng();
+          return Math.abs(p.lat-la)<0.0005 && Math.abs(p.lng-lo)<0.0005;
+        }).forEach(function(m){m.openPopup();});
+      }
     });
-  }
-
-  /* ── 툴팁 ── */
-  function showTip(place, svgX, svgY) {
-    var sr = svgEl.getBoundingClientRect();
-    var sx = (svgX - VB[0]) / VB[2] * sr.width;
-    var sy = (svgY - VB[1]) / VB[3] * sr.height;
-    ttEl.innerHTML = place.nm+'<small>'+place.sb+'</small>';
-    ttEl.style.left = sx+'px';
-    ttEl.style.top  = (sy-2)+'px';
-    ttEl.style.display = 'block';
-    if (ttTmr) clearTimeout(ttTmr);
-    ttTmr = setTimeout(function(){ttEl.style.display='none';}, 2800);
-  }
-
-  /* ── 탭 전환 ── */
-  window.showTab = function(id, ni) {
-    document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
-    document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on');});
-    document.getElementById(id).classList.add('on');
-    document.querySelectorAll('.nb')[ni].classList.add('on');
-    var di = {d0:0,d1:1,d2:2}[id];
-    if (di !== undefined) {
-      curDay = di;
-      drawMarkers(di);
-      document.querySelectorAll('.mnb').forEach(function(b,i){b.classList.toggle('on',i===di);});
-      ttEl.style.display = 'none';
-    }
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
-
-  /* ── Day 버튼 ── */
-  window.switchDay = function(di, btn) {
-    document.querySelectorAll('.mnb').forEach(function(b){b.classList.remove('on');});
-    btn.classList.add('on');
-    curDay = di;
-    resetView();
-    drawMarkers(di);
-    ttEl.style.display = 'none';
-  };
-
-  /* ── 카드 클릭 ── */
-  window.focusPoi = function(di, mi) {
-    var wr = document.getElementById('mwrap');
-    var top = wr.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({top:Math.max(0,top-56),behavior:'smooth'});
-    if (di !== curDay) {
-      curDay = di;
-      document.querySelectorAll('.mnb').forEach(function(b,i){b.classList.toggle('on',i===di);});
-      drawMarkers(di);
-    }
-    var p = DAYS[di][mi];
-    if (!p) return;
-    setTimeout(function(){
-      var cx2 = px(p.lng), cy2 = py(p.lat);
-      var zw = W*0.55, zh = H*0.55;
-      setVB(cx2-zw/2, cy2-zh/2, zw, zh);
-      showTip(p, cx2, cy2);
-    }, 360);
-  };
-
-  /* ── 줌 & 리셋 ── */
-  window.doZoom = function(f) {
-    var nw=VB[2]/f, nh=VB[3]/f;
-    setVB(VB[0]+(VB[2]-nw)/2, VB[1]+(VB[3]-nh)/2, nw, nh);
-  };
-  window.resetView = function() { setVB(0,0,W,H); };
-
-  /* ── 드래그/핀치 ── */
-  var drag=false, dsx=0, dsy=0, dvb=null, pinD=null;
-  svgEl.addEventListener('mousedown',function(e){
-    drag=true; dsx=e.clientX; dsy=e.clientY; dvb=VB.slice();
   });
-  window.addEventListener('mousemove',function(e){
-    if(!drag) return;
-    var sx=dvb[2]/svgEl.clientWidth, sy=dvb[3]/svgEl.clientHeight;
-    setVB(dvb[0]+(dsx-e.clientX)*sx, dvb[1]+(dsy-e.clientY)*sy, dvb[2], dvb[3]);
+}
+
+/* ===== 지도 초기화 ===== */
+var mp = L.map('map', {zoomControl:false, attributionControl:false}).setView([38.200,128.595], 13);
+L.control.zoom({position:'bottomright'}).addTo(mp);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(mp);
+
+var mkList = [], dm = {0:[],1:[],2:[],3:[]}, dl = {0:null,1:null,2:null,3:null};
+
+function mkIcon(e, c) {
+  return L.divIcon({
+    html:'<div style="background:'+c+';width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.25);border:2.5px solid #fff">'+e+'</div>',
+    className:'', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-18]
   });
-  window.addEventListener('mouseup',function(){drag=false;});
+}
 
-  svgEl.addEventListener('touchstart',function(e){
-    if(e.touches.length===1){drag=true;dsx=e.touches[0].clientX;dsy=e.touches[0].clientY;dvb=VB.slice();}
-    else if(e.touches.length===2){drag=false;pinD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}
-  },{passive:true});
-  svgEl.addEventListener('touchmove',function(e){
-    if(e.touches.length===1&&drag){
-      var sx=dvb[2]/svgEl.clientWidth,sy=dvb[3]/svgEl.clientHeight;
-      setVB(dvb[0]+(dsx-e.touches[0].clientX)*sx,dvb[1]+(dsy-e.touches[0].clientY)*sy,dvb[2],dvb[3]);
-    }else if(e.touches.length===2&&pinD){
-      var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      var f=d/pinD; pinD=d;
-      var nw=VB[2]/f,nh=VB[3]/f;
-      setVB(VB[0]+(VB[2]-nw)/2,VB[1]+(VB[3]-nh)/2,nw,nh);
-    }
-  },{passive:true});
-  svgEl.addEventListener('touchend',function(){drag=false;pinD=null;});
+function addDay(n, arr) {
+  var pts = [];
+  arr.forEach(function(s) {
+    if (!s.la) return;
+    var m = L.marker([s.la,s.lo], {icon: mkIcon(s.e, TC[s.g]||'#888')})
+      .bindPopup('<b>'+s.e+' '+s.n+'</b><br><span style="font-size:10px;color:#9a7090">'+s.l+'</span><br><span style="font-size:11px;color:#666">'+s.m.substring(0,60)+(s.m.length>60?'...':'')+'</span>');
+    dm[n].push(m); mkList.push(m); pts.push([s.la,s.lo]);
+  });
+  if (pts.length > 1) dl[n] = L.polyline(pts, {color:TC[arr[0].g]||'#e75480', weight:2, opacity:0.3, dashArray:'5,8'});
+}
 
-  /* ── 초기화 ── */
-  buildBg();
+addDay(1,D1); addDay(2,D2); addDay(3,WISH_R.concat(WISH_C));
 
-})();
+function showDay(n) {
+  [1,2,3].forEach(function(d){dm[d].forEach(function(m){m.remove();});if(dl[d])dl[d].remove();});
+  dm[n].forEach(function(m){m.addTo(mp);});
+  if(dl[n]) dl[n].addTo(mp);
+  var pts = (n===0?D0:n===1?D1:n===2?D2:WISH_R.concat(WISH_C)).filter(function(s){return s.la;}).map(function(s){return[s.la,s.lo];});
+  if (pts.length) mp.fitBounds(pts, {padding:[30,30]});
+}
+
+/* ===== 앱 시작 ===== */
+function startApp() {
+  document.getElementById('heroSection').style.display = 'none';
+  document.getElementById('appSection').classList.add('show');
+  window.scrollTo(0,0);
+  setTimeout(function(){mp.invalidateSize(); showDay(1);}, 200);
+}
+
+/* ===== 탭 전환 ===== */
+document.querySelectorAll('.nav-btn').forEach(function(b) {
+  b.addEventListener('click', function() {
+    document.querySelectorAll('.nav-btn').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    var t = b.dataset.t;
+    document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});
+    document.getElementById(t).classList.add('on');
+    if      (t==='d1') showDay(1);
+    else if (t==='d2') showDay(2);
+    else if (t==='wsh') showDay(3);
+    window.scrollTo(0,0);
+  });
+});
+
+/* ===== 리스트 렌더 ===== */
+bld('l1', D1); bld('l2', D2); bld('lwr', WISH_R); bld('lwc', WISH_C);
+
+window.addEventListener('resize', function(){mp.invalidateSize();});
+
+/* ===== 내 위치 GPS ===== */
+var myMk=null, myCi=null, isTracking=false;
+var locBtn = document.getElementById('locBtn');
+
+function onLocOk(pos) {
+  var la=pos.coords.latitude, lo=pos.coords.longitude, ac=pos.coords.accuracy||50;
+  if (myMk) { mp.removeLayer(myMk); myMk=null; }
+  if (myCi) { mp.removeLayer(myCi); myCi=null; }
+  myMk = L.marker([la,lo], {
+    icon: L.divIcon({
+      html:'<div style="width:16px;height:16px;background:#e75480;border-radius:50%;border:3px solid #fff;box-shadow:0 0 12px rgba(231,84,128,0.8),0 2px 6px rgba(0,0,0,0.3)"></div>',
+      className:'', iconSize:[16,16], iconAnchor:[8,8]
+    }), zIndexOffset:9999
+  }).addTo(mp);
+  myMk.bindPopup('<b style="color:#e75480">📍 내 위치</b><br><span style="font-size:10px;color:#9a7090">정확도 ~'+Math.round(ac)+'m</span>').openPopup();
+  myCi = L.circle([la,lo], {radius:Math.min(ac,200), color:'#e75480', fillColor:'#e75480', fillOpacity:0.08, weight:1, opacity:0.25}).addTo(mp);
+  mp.flyTo([la,lo], 16, {animate:true, duration:0.6});
+  locBtn.textContent='📍';
+  locBtn.classList.remove('tracking');
+  isTracking=false;
+}
+
+function onLocErr(err) {
+  locBtn.textContent='📍';
+  locBtn.classList.remove('tracking');
+  isTracking=false;
+  var msg = {
+    1:'위치 권한이 거부됐어요.\n설정에서 위치 접근을 허용해주세요.',
+    2:'현재 위치를 찾을 수 없어요.\nGPS를 켜주세요.',
+    3:'위치 요청 시간이 초과됐어요.\n다시 시도해주세요.'
+  };
+  alert(msg[err.code] || '위치를 가져올 수 없어요.');
+}
+
+locBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (isTracking) return;
+  if (!navigator.geolocation) {
+    alert('이 브라우저는 위치 서비스를 지원하지 않아요.');
+    return;
+  }
+  isTracking = true;
+  locBtn.textContent = '⏳';
+  locBtn.classList.add('tracking');
+  navigator.geolocation.getCurrentPosition(onLocOk, onLocErr, {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: 0
+  });
+});
 </script>
 </body>
 </html>
